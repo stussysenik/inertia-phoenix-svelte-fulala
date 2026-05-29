@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "$lib/*": ["./js/lib/*"],
+      "$pages/*": ["./js/pages/*"],
+      "$layouts/*": ["./js/layouts/*"],
+      "$css/*": ["./css/*"]
+    }
+  },
+  "include": [
+    "js/**/*.ts",
+    "js/**/*.svelte",
+    "*.d.ts"
+  ],
+  "exclude": ["node_modules"]
+}

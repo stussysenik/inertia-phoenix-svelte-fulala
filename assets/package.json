@@ -1,0 +1,24 @@
+{
+  "name": "fulala-assets",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@inertiajs/svelte": "^2.0.0",
+    "svelte": "^5.0.0",
+    "bits-ui": "^2.0.0",
+    "effect": "^3.0.0",
+    "@xstate/svelte": "^3.0.0",
+    "xstate": "^5.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "vite": "^6.0.0",
+    "typescript": "^5.7.0",
+    "svelte-check": "^4.0.0"
+  }
+}

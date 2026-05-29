@@ -1,0 +1,151 @@
+/* =================================================================
+ * Design Tokens — OKLCH Color Space + 8px Grid
+ * =================================================================
+ * Using OKLCH for perceptually uniform color manipulation.
+ * All spacing follows an 8px grid system.
+ * ================================================================= */
+
+:root {
+  /* ── Brand Palette ── */
+  --color-primary: oklch(65% 0.22 262);
+  --color-primary-hover: oklch(58% 0.22 262);
+  --color-primary-active: oklch(52% 0.22 262);
+  --color-primary-subtle: oklch(95% 0.05 262);
+
+  --color-accent: oklch(72% 0.2 145);
+  --color-accent-hover: oklch(65% 0.2 145);
+  --color-accent-subtle: oklch(95% 0.04 145);
+
+  --color-warning: oklch(78% 0.18 75);
+  --color-warning-hover: oklch(72% 0.18 75);
+
+  --color-danger: oklch(62% 0.22 25);
+  --color-danger-hover: oklch(55% 0.22 25);
+  --color-danger-subtle: oklch(95% 0.05 25);
+
+  --color-success: oklch(70% 0.18 155);
+
+  /* ── Neutral Surface ── */
+  --color-bg: oklch(99% 0.002 260);
+  --color-bg-elevated: oklch(100% 0 0);
+  --color-bg-inset: oklch(97% 0.004 260);
+  --color-bg-overlay: oklch(0% 0 0 / 0.4);
+
+  --color-surface: oklch(100% 0 0);
+  --color-surface-hover: oklch(97.5% 0.003 260);
+  --color-surface-active: oklch(95% 0.005 260);
+
+  --color-border: oklch(90% 0.01 260);
+  --color-border-hover: oklch(82% 0.015 260);
+  --color-border-focus: var(--color-primary);
+
+  /* ── Text ── */
+  --color-text: oklch(18% 0.02 260);
+  --color-text-secondary: oklch(45% 0.02 260);
+  --color-text-tertiary: oklch(62% 0.015 260);
+  --color-text-inverse: oklch(98% 0.005 260);
+  --color-text-link: var(--color-primary);
+
+  /* ── Spacing (8px Grid) ── */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 2.5rem;    /* 40px */
+  --space-8: 3rem;      /* 48px */
+  --space-10: 4rem;     /* 64px */
+  --space-12: 5rem;     /* 80px */
+  --space-16: 8rem;     /* 128px */
+
+  /* ── Typography ── */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.375rem;  /* 6px */
+  --radius-lg: 0.5rem;    /* 8px */
+  --radius-xl: 0.75rem;   /* 12px */
+  --radius-2xl: 1rem;     /* 16px */
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.05);
+  --shadow-md: 0 4px 6px oklch(0% 0 0 / 0.07), 0 2px 4px oklch(0% 0 0 / 0.04);
+  --shadow-lg: 0 10px 15px oklch(0% 0 0 / 0.1), 0 4px 6px oklch(0% 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px oklch(0% 0 0 / 0.1), 0 8px 10px oklch(0% 0 0 / 0.04);
+
+  /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+
+  /* ── Z-Index Layers ── */
+  --z-base: 0;
+  --z-above: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* ── Dark Mode ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: oklch(15% 0.01 260);
+    --color-bg-elevated: oklch(20% 0.012 260);
+    --color-bg-inset: oklch(12% 0.008 260);
+
+    --color-surface: oklch(20% 0.012 260);
+    --color-surface-hover: oklch(24% 0.014 260);
+    --color-surface-active: oklch(28% 0.016 260);
+
+    --color-border: oklch(30% 0.015 260);
+    --color-border-hover: oklch(38% 0.02 260);
+
+    --color-text: oklch(92% 0.01 260);
+    --color-text-secondary: oklch(70% 0.01 260);
+    --color-text-tertiary: oklch(55% 0.01 260);
+    --color-text-inverse: oklch(18% 0.02 260);
+
+    --color-primary-subtle: oklch(25% 0.08 262);
+    --color-accent-subtle: oklch(25% 0.06 145);
+    --color-danger-subtle: oklch(25% 0.08 25);
+
+    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.2);
+    --shadow-md: 0 4px 6px oklch(0% 0 0 / 0.3), 0 2px 4px oklch(0% 0 0 / 0.2);
+    --shadow-lg: 0 10px 15px oklch(0% 0 0 / 0.3), 0 4px 6px oklch(0% 0 0 / 0.2);
+  }
+}

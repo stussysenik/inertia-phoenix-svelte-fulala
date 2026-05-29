@@ -1,0 +1,49 @@
+# Name of your application. Used to uniquely configure containers, volumes, etc.
+service: fulala
+
+# Name of the container image.
+image: ghcr.io/s3nik/fulala
+
+# Deploy to these servers.
+servers:
+  web:
+    hosts:
+      - 192.168.1.1 # REPLACE with Hetzner server IP
+    port: 4000
+    options:
+      # Map container port 4000 to host port 4000 (or 80/443 if using Kamals reverse proxy)
+      publish: "4000:4000"
+
+# Registry credentials to push/pull container image.
+registry:
+  # Using GitHub Container Registry (GHCR)
+  server: ghcr.io
+  username: s3nik
+  # Password is read from KAMAL_REGISTRY_PASSWORD env var (configured in secrets file)
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Inject environment variables into the container.
+env:
+  clear:
+    PORT: 4000
+    PHX_HOST: fulala.example.com
+    # Set to true so Phoenix boots HTTP server in production releases
+    PHX_SERVER: "true"
+  secret:
+    - DATABASE_URL
+    - SECRET_KEY_BASE
+
+# Configure builder (defaults to local Docker builder)
+builder:
+  arch: amd64
+  # If compiling on ARM (macOS) for an Intel server, Kamal will use docker buildx to cross-compile.
+  remote:
+    arch: amd64
+
+# Configure logging using local json-file (or stream to Loki/Grafana)
+logging:
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
